@@ -9,12 +9,6 @@ Este proyecto es una plataforma de curaduría cinematográfica inspirada en la e
 
 El objetivo principal es demostrar habilidades avanzadas de Frontend en el manejo de estados, diseño de interfaces responsivas y consumo dinámico de APIs externas mediante lógica de filtrado personalizada.
 
-## Características (Features)
-
-* **Curaduría Exclusiva:** Filtraje avanzado por código de directores de culto y casas productoras independientes.
-* **Sección de Directores:** Vista de perfil con biografías e historia de los realizadores.
-* **Detalle Cinematográfico:** Fichas técnicas completas, trailers interactivos de YouTube y galerías visuales de alta definición.
-* **Interfaz Inmersiva:** Diseño oscuro (*Dark Mode*) minimalista enfocado en la fotografía cinematográfica.
 
 ## Tecnologías Utilizadas
 
