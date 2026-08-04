@@ -1,0 +1,126 @@
+.main-content {
+  width: 100%;
+  background-color: #121212;
+  padding: 3rem 0;
+  box-sizing: border-box;
+}
+
+.movies-section {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4%;
+  box-sizing: border-box;
+}
+
+/* Encabezado con título y botones de control */
+.movies-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.movies-section__title {
+  font-family: "Cinzel", "Inter", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05rem;
+  margin: 0;
+}
+
+.movies-section__controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.movies-section__btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.movies-section__btn:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ─── FILA/GRID HORIZONTAL DESPLAZABLE ─── */
+.movies-row {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem; /* Espacio para que la sombra de la tarjeta no se corte */
+  margin-bottom: 1rem;
+
+  /* Estilos para ocultar la barra de scroll tradicional fea */
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+/* Barra de scroll personalizada (Webkit) */
+.movies-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.movies-row::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.movies-row::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 4px;
+}
+
+.movies-row::-webkit-scrollbar-thumb:hover {
+  background: #e50914; /* Destello en rojo al interactuar */
+}
+
+/* Tarjeta individual dentro del carrusel */
+.movies-row__item {
+  flex: 0 0 16.25rem; /* Ancho fijo de 260px por tarjeta */
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.movies-row__item:hover {
+  transform: translateY(-4px);
+}
+
+.movies-section__empty {
+  color: #888888;
+  font-style: italic;
+}
+
+/* ─── RESPONSIVO ─── */
+@media screen and (max-width: 768px) {
+  .movies-row__item {
+    flex: 0 0 12.5rem; /* Tarjetas de 200px en tablets */
+  }
+
+  .movies-section__title {
+    font-size: 1.35rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .movies-row__item {
+    flex: 0 0 10.5rem; /* Tarjetas de 168px en móviles */
+  }
+
+  .movies-section__controls {
+    display: none; /* En celular el scroll táctil es suficiente */
+  }
+}

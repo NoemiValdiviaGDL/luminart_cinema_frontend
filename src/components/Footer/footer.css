@@ -1,0 +1,13 @@
+.footer {
+  width: 100%;
+  border-top: 1px solid #2a2a2a;
+  padding: 2rem 1rem;
+  text-align: center;
+  background-color: #0a0a0a;
+  font-family: "Inter", sans-serif;
+}
+
+.footer__copyright {
+  font-size: 0.875rem;
+  color: #888888;
+}

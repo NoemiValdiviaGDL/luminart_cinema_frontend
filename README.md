@@ -1,18 +1,16 @@
-# Luminart Cinema
+# React + Vite
 
-> Aplicación Frontend desarrollada en React para los amantes del cine de autor y directores de culto. Proyecto final para el bootcamp de TripleTen.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+Currently, two official plugins are available:
 
-## Sobre el Proyecto
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Este proyecto es una plataforma de curaduría cinematográfica inspirada en la estética de plataformas como MUBI y Letterboxd. A diferencia de las aplicaciones de cine comerciales, **Luminart Cinema** se enfoca exclusivamente en el cine de arte, productoras independientes (como A24) y directores de culto (David Fincher, Quentin Tarantino, Gaspar Noé, Stanley Kubrick, entre otros).
+## React Compiler
 
-El objetivo principal es demostrar habilidades avanzadas de Frontend en el manejo de estados, diseño de interfaces responsivas y consumo dinámico de APIs externas mediante lógica de filtrado personalizada.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## Expanding the ESLint configuration
 
-## Tecnologías Utilizadas
-
-* **Frontend:** React.js / JavaScript (ES6+)
-* **Estilos:** CSS3 (Metodología BEM / Flexbox / Grid) / Componentes estilizados
-* **API Externa:** The Movie Database (TMDb API)
-* **Control de Versiones:** Git & GitHub
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
