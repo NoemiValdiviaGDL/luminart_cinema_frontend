@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { testFetchMovies } from "./services/tmdb";
-import MovieCard from "./components/MovieCard/MovieCard.jsx";
-import HeroBanner from "./components/HeroBanner/HeroBanner.jsx";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
-import Login from "./components/Login/Login.jsx";
-import Register from "./components/Register/Register.jsx";
 import { authorize, register, checkToken } from "./utils/auth";
+import { getMovieById } from "./services/tmdb";
 import ProtectedRoute from "./components/ProtectdRoute";
 import Footer from "./components/Footer/Footer.jsx";
 import Main from "./components/Main/Main.jsx";
 import Preloader from "./components/Preloader/Preloader.jsx";
+import HeroBanner from "./components/HeroBanner/HeroBanner.jsx";
+import Login from "./components/Login/Login.jsx";
+import Register from "./components/Register/Register.jsx";
+import Catalog from "./components/Catalog/Catalog.jsx";
+
 function App() {
   const [movie, setMovie] = useState(null);
   const [loggedIn, setLoggedIn] = React.useState(false);
@@ -33,28 +35,27 @@ function App() {
   }, []);
   useEffect(() => {
     const getCinephileMovies = async () => {
-      const DIRECTORS = [
-        { id: 138, name: "Quentin Tarantino" },
-        { id: 240, name: "Stanley Kubrick" },
+      const CULT_MOVIE_IDS = [
+        680, 103, 550, 493922, 438631, 335984, 120467, 797, 843, 655,
       ];
-
       try {
-        const requests = DIRECTORS.map(async (director) => {
-          const movies = await testFetchMovies(director.id);
-          return movies && movies.length > 0 ? movies[0] : null;
-        });
+        const promises = CULT_MOVIE_IDS.map((id) => getMovieById(id));
 
-        const results = await Promise.all(requests);
-        const topMovies = results.filter((movie) => movie !== null);
+        const results = await Promise.allSettled(promises);
 
-        setMovies(topMovies);
+        const validMovies = results
+          .filter((result) => result.status === "fulfilled")
+          .map((result) => result.value);
+
+        setMovies(validMovies);
       } catch (err) {
-        console.error("Error al obtener directores de autor:", err);
+        console.error("Error general al obtener películas:", err);
       }
     };
 
     getCinephileMovies();
   }, []);
+
   const handleLogin = (email, password) => {
     return authorize(email, password).then((res) => {
       setLoggedIn(true);
@@ -95,8 +96,14 @@ function App() {
         element={
           <ProtectedRoute loggedIn={loggedIn}>
             <div className="page">
-              <HeroBanner onLogout={() => setLoggedIn(false)} />
+              <HeroBanner
+                onLogout={() => {
+                  localStorage.removeItem("jwt");
+                  setLoggedIn(false);
+                }}
+              />
               <Main movies={movies} />
+              <Catalog movies={movies} />
               <Footer />
             </div>
           </ProtectedRoute>

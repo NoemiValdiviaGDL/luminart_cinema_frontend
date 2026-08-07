@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import fightClubImg from "../../images/fight-club.jpg";
 import spaceOdiseyImg from "../../images/space-odisey.jpg";
 import midSommarImg from "../../images/midsommar.jpg";
 import fearImg from "../../images/fear.jpg";
 import { Link } from "react-router-dom";
+import { logout } from "../../utils/auth";
 import "./hero-banner.css";
 
 const FEATURED_CULT_MOVIES = [
@@ -42,7 +44,8 @@ const FEATURED_CULT_MOVIES = [
   },
 ];
 
-function HeroBanner() {
+function HeroBanner({ onLogout }) {
+  const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -59,8 +62,15 @@ function HeroBanner() {
   const movie = FEATURED_CULT_MOVIES[currentIndex];
 
   const handleLogoutClick = () => {
-    logout();
-    if (onLogout) onLogout();
+    if (typeof logout === "function") {
+      logout();
+    } else {
+      localStorage.removeItem("jwt");
+    }
+
+    if (onLogout) {
+      onLogout();
+    }
     navigate("/signin", { replace: true });
   };
 
@@ -75,14 +85,12 @@ function HeroBanner() {
           <a href="#peliculas" className="hero-banner__nav-link">
             Catálogo
           </a>
-          <nav className="hero-banner__nav hero-banner__nav_side-right">
-            <button
-              onClick={handleLogoutClick}
-              className="hero-banner__logout-btn"
-            >
-              Cerrar Sesión
-            </button>
-          </nav>
+          <button
+            onClick={handleLogoutClick}
+            className="hero-banner__logout-btn"
+          >
+            Cerrar Sesión
+          </button>
         </nav>
       </header>
       <div className="hero-banner__media-container">

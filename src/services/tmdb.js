@@ -13,18 +13,14 @@ const tmdbApi = axios.create({
     language: "es-MX",
   },
 });
-export const testFetchMovies = async (directorId = 138) => {
-  // 138 es Tarantino por defecto
-  try {
-    const response = await tmdbApi.get("/discover/movie", {
-      params: {
-        with_crew: directorId,
-        sortBy: "vote_average.desc",
-      },
-    });
-    return response.data.results;
-  } catch (error) {
-    console.error("Error al conectar con TMDb:", error);
-    return [];
-  }
+export const testFetchMovies = async (personId) => {
+  const res = await tmdbApi.get("/discover/movie", {
+    params: { with_cast: personId },
+  });
+  return res.data.results;
+};
+
+export const getMovieById = async (movieId) => {
+  const res = await tmdbApi.get(`/movie/${movieId}`);
+  return res.data;
 };
