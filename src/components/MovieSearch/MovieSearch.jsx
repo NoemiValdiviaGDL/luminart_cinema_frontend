@@ -1,14 +1,6 @@
 import React, { useState } from "react";
 import "./movie-search.css";
-
-const CATEGORIES = [
-  { id: "all", label: "Todas" },
-  { id: "18", label: "Drama" },
-  { id: "53", label: "Thriller / Suspenso" },
-  { id: "878", label: "Ciencia Ficción" },
-  { id: "27", label: "Terror / Culto" },
-  { id: "35", label: "Comedia" },
-];
+import { CATEGORIES } from "../Catalog/Catalog";
 
 function MovieSearch({ onSearch, onSelectGenre }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -28,7 +20,6 @@ function MovieSearch({ onSearch, onSelectGenre }) {
   return (
     <div className="movie-search" id="catalogo-search">
       <div className="movie-search__container">
-        {/* Barra de entrada */}
         <div className="movie-search__input-wrapper">
           <span className="movie-search__icon">🔍</span>
           <input
@@ -50,8 +41,6 @@ function MovieSearch({ onSearch, onSelectGenre }) {
             </button>
           )}
         </div>
-
-        {/* Categorías / Géneros rápidos */}
         <div className="movie-search__categories">
           <span className="movie-search__label">Filtros rápidos:</span>
           {CATEGORIES.map((category) => (

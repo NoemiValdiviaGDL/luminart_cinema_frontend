@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./Movie-modal.css";
+import { getDirectorByMovieId, getMoviesByDirector } from "../../services/tmdb";
 
 function MovieModal({ movie, onClose }) {
-  // Cerrar modal al presionar la tecla Escape
+  const [director, setDirector] = useState(movie?.director || null);
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -11,27 +12,38 @@ function MovieModal({ movie, onClose }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  useEffect(() => {
+    if (!movie?.director && movie?.id) {
+      getMoviesByDirector(movie.id).then((dirName) => {
+        if (dirName) setDirector(dirName);
+      });
+    } else if (movie?.director) {
+      setDirector(movie.director);
+    }
+  }, [movie]);
+
   if (!movie) return null;
 
-  const backdropUrl = movie.backdrop_path
-    ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
-    : `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
+  let backdropUrl = "https://via.placeholder.com/1280x720?text=Sin+Imagen";
 
+  if (movie.backdrop) {
+    backdropUrl = movie.backdrop;
+  } else if (movie.backdrop_path) {
+    backdropUrl = `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`;
+  } else if (movie.poster_path) {
+    backdropUrl = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
+  }
   const releaseYear = movie.release_date
     ? movie.release_date.split("-")[0]
     : "Año desconocido";
 
   return (
     <div className="movie-modal-overlay" onClick={onClose}>
-      <div
-        className="movie-modal"
-        onClick={(e) => e.stopPropagation()} // Evita cerrar al hacer clic dentro del modal
-      >
+      <div className="movie-modal" onClick={(e) => e.stopPropagation()}>
         <button className="movie-modal__close-btn" onClick={onClose}>
           ✕
         </button>
 
-        {/* Imagen / Header del Modal */}
         <div className="movie-modal__media">
           <img
             src={backdropUrl}
@@ -42,10 +54,12 @@ function MovieModal({ movie, onClose }) {
           <h2 className="movie-modal__title">{movie.title || movie.name}</h2>
         </div>
 
-        {/* Contenido / Detalles */}
         <div className="movie-modal__content">
           <div className="movie-modal__meta">
             <span className="movie-modal__badge">{releaseYear}</span>
+            {director && (
+              <span className="movie-modal__director">Director:{director}</span>
+            )}
             {movie.vote_average > 0 && (
               <span className="movie-modal__rating">
                 ★ {movie.vote_average.toFixed(1)} / 10

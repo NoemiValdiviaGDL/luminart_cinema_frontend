@@ -98,7 +98,6 @@
   text-transform: uppercase;
 }
 
-/* Navegación lateral */
 .hero-banner__nav {
   display: flex;
   align-items: center;
@@ -109,7 +108,7 @@
 .hero-banner__nav-link {
   color: #d1d1d1;
   text-decoration: none;
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-size: 1rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -123,25 +122,83 @@
 
 .hero-banner__logout-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #ffffff;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.75rem;
-  font-family: "Inter", sans-serif;
+  border: none;
+  color: #d1d1d1;
+  text-decoration: none;
+  font-family: "Cinzel", "Bebas Neue", serif;
+  font-size: 0.8rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08rem;
+  letter-spacing: 0.1rem;
+  transition: color 0.2s ease;
   cursor: pointer;
-  border-radius: 2px;
-  transition: all 0.2s ease;
 }
 
 .hero-banner__logout-btn:hover {
   background-color: #ffffff;
   color: #000000;
 }
-/* ─── DISEÑO RESPONSIVO (MOBILE & TABLET) ─── */
 
-/* Para pantallas medianas / Tablets (hasta 768px) */
+.hero-banner__catalog-btn {
+  background: transparent;
+  border: none;
+  color: #d1d1d1;
+  text-decoration: none;
+  font-family: "Cinzel", "Bebas Neue", serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+.catalog-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 3rem 1rem;
+}
+
+.catalog-modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  background: #141414;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.catalog-modal-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 1010;
+  background: #e50914;
+  border: none;
+  color: #ffffff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.catalog-modal-close-btn:hover {
+  background: #b80710;
+  transform: scale(1.05);
+}
+
 @media screen and (max-width: 768px) {
   .hero-banner {
     height: 70vh;
@@ -149,7 +206,7 @@
   }
 
   .hero-banner__title {
-    font-size: 2.25rem; /* Ajustamos el título para tablet */
+    font-size: 2.25rem;
   }
 
   .hero-banner__description {
@@ -160,7 +217,6 @@
   }
 }
 
-/* Para pantallas pequeñas / Celulares (hasta 480px) */
 @media screen and (max-width: 480px) {
   .hero-banner {
     height: 65vh;
@@ -189,7 +245,6 @@
   }
 }
 
-/* --- ANIMACIONES CSS --- */
 @keyframes kenBurnsSlow {
   0% {
     transform: scale(1.02) translate(0, 0);

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { testFetchMovies } from "./services/tmdb";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { authorize, register, checkToken } from "./utils/auth";
 import { getMovieById } from "./services/tmdb";
@@ -10,7 +9,6 @@ import Preloader from "./components/Preloader/Preloader.jsx";
 import HeroBanner from "./components/HeroBanner/HeroBanner.jsx";
 import Login from "./components/Login/Login.jsx";
 import Register from "./components/Register/Register.jsx";
-import Catalog from "./components/Catalog/Catalog.jsx";
 
 function App() {
   const [movie, setMovie] = useState(null);
@@ -97,13 +95,13 @@ function App() {
           <ProtectedRoute loggedIn={loggedIn}>
             <div className="page">
               <HeroBanner
+                movies={movies}
                 onLogout={() => {
                   localStorage.removeItem("jwt");
                   setLoggedIn(false);
                 }}
               />
               <Main movies={movies} />
-              <Catalog movies={movies} />
               <Footer />
             </div>
           </ProtectedRoute>
