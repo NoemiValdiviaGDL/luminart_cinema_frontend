@@ -1,98 +1,99 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import MovieCard from "../MovieCard/MovieCard.jsx";
 import MovieSearch from "../MovieSearch/MovieSearch.jsx";
 import MovieModal from "../MovieModal/MovieModal.jsx";
+import { CATEGORIES } from "../../utils/constants.js";
+import { getFavorites } from "../../utils/favorites.js";
 import {
   searchMovies,
   getMoviesByGenre,
-  getMovieById,
   getMoviesByDirector,
   getMoviesByKeyword,
   getMoviesByCompany,
-  getCuratedCinephileMovies,
+  getMasterDirectorsMovies,
 } from "../../services/tmdb.js";
 import "./catalog.css";
 
-export const CATEGORIES = [
-  { id: "18", label: "Drama", type: "genre" },
-  { id: "53", label: "Thriller / Suspenso", type: "genre" },
-  { id: "878", label: "Ciencia Ficción", type: "genre" },
-  { id: "27", label: "Terror", type: "genre" },
-  {
-    id: "dark-comedy",
-    label: "Comedia Oscura",
-    type: "keyword",
-    keywordId: "10183",
-  },
-
-  {
-    id: "cult-classic",
-    label: "Cine de Culto",
-    type: "keyword",
-    keywordId: "9840",
-  },
-  { id: "a24", label: "A24 Studio", type: "company", companyId: "41077" },
-];
-
-function Catalog({ movies = [] }) {
+function Catalog({ movies = [], showFavoritesOnly, setShowFavoritesOnly }) {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [catalogMovies, setCatalogMovies] = useState(movies);
   const [isLoading, setIsLoading] = useState(false);
 
-  // En Catalog.jsx
   useEffect(() => {
+    if (showFavoritesOnly) {
+      const favs = getFavorites();
+      setCatalogMovies(favs);
+      setIsLoading(false);
+      return;
+    }
+
+    // Aquí continúa tu lógica normal de búsqueda y filtros...
+  }, [showFavoritesOnly, searchTerm, selectedGenre, movies]);
+
+  useEffect(() => {
+    let isMounted = true;
+
     const fetchCatalogData = async () => {
       setIsLoading(true);
 
-      if (searchTerm.trim() !== "") {
-        // Ejecutamos ambas búsquedas al mismo tiempo
-        const [titleResults, directorResults] = await Promise.all([
-          searchMovies(searchTerm),
-          getMoviesByDirector(searchTerm),
-        ]);
-
-        // Fusionamos los resultados evitando duplicados por ID de película
-        const combinedMap = new Map();
-
-        // Agregamos primero los de director
-        directorResults.forEach((m) => {
-          if (m && m.id) combinedMap.set(m.id, m);
-        });
-
-        // Agregamos los de título
-        titleResults.forEach((m) => {
-          if (m && m.id) combinedMap.set(m.id, m);
-        });
-
-        setCatalogMovies(Array.from(combinedMap.values()));
-      } else if (selectedGenre !== "all") {
-        const activeCat = CATEGORIES.find((cat) => cat.id === selectedGenre);
-
-        if (activeCat?.type === "keyword") {
-          const results = await getMoviesByKeyword(activeCat.keywordId);
-          setCatalogMovies(results);
-        } else if (activeCat?.type === "company") {
-          const results = await getMoviesByCompany(activeCat.companyId);
-          setCatalogMovies(results);
-        } else {
-          const results = await getMoviesByGenre(selectedGenre);
-          setCatalogMovies(results);
+      // 1. Si está activo el modo favoritos, lee de localStorage
+      if (showFavoritesOnly) {
+        if (isMounted) {
+          setCatalogMovies(getFavorites());
+          setIsLoading(false);
         }
-      } else {
-        setCatalogMovies(movies);
+        return;
       }
 
-      setIsLoading(false);
+      // 2. Búsqueda por texto (Título o Director)
+      if (searchTerm.trim() !== "") {
+        const [titleResults, directorResults] = await Promise.all([
+          searchMovies(searchTerm).catch(() => []),
+          getMoviesByDirector(searchTerm).catch(() => []),
+        ]);
+
+        if (!isMounted) return;
+
+        const combinedMap = new Map();
+        directorResults.forEach((m) => m?.id && combinedMap.set(m.id, m));
+        titleResults.forEach((m) => m?.id && combinedMap.set(m.id, m));
+
+        setCatalogMovies(Array.from(combinedMap.values()));
+      }
+      // 3. Filtro por Categorías
+      else if (selectedGenre !== "all") {
+        const activeCat = CATEGORIES.find((cat) => cat.id === selectedGenre);
+
+        let results = [];
+        if (activeCat?.type === "keyword") {
+          results = await getMoviesByKeyword(activeCat.keywordId);
+        } else if (activeCat?.type === "company") {
+          results = await getMoviesByCompany(activeCat.companyId);
+        } else if (activeCat?.type === "masters") {
+          results = await getMasterDirectorsMovies();
+        } else {
+          results = await getMoviesByGenre(selectedGenre);
+        }
+
+        if (isMounted) setCatalogMovies(results);
+      }
+      // 4. Estado base
+      else {
+        if (isMounted) setCatalogMovies(movies);
+      }
+
+      if (isMounted) setIsLoading(false);
     };
 
-    const timer = setTimeout(() => {
-      fetchCatalogData();
-    }, 400);
+    const timer = setTimeout(fetchCatalogData, 400);
 
-    return () => clearTimeout(timer);
-  }, [searchTerm, selectedGenre, movies]);
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [showFavoritesOnly, searchTerm, selectedGenre, movies]);
 
   return (
     <section className="catalog" id="catalogo">

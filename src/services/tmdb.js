@@ -1,4 +1,5 @@
 import axios from "axios";
+import { MASTER_DIRECTORS } from "../utils/constants";
 
 const API_URL = "https://api.themoviedb.org/3";
 const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
@@ -43,6 +44,37 @@ export const searchMovies = async (query) => {
     return filtered;
   } catch (err) {
     console.error("Error buscando películas:", err);
+    return [];
+  }
+};
+export const getMasterDirectorsMovies = async () => {
+  try {
+    // Consultamos la filmografía como director de cada autor en paralelo
+    const promises = MASTER_DIRECTORS.map(async (director) => {
+      const res = await tmdbApi.get(`/person/${director.id}/movie_credits`);
+      const crew = res.data.crew || [];
+
+      return crew
+        .filter((item) => item.job === "Director")
+        .map((movie) => ({ ...movie, director: director.name }));
+    });
+
+    const results = await Promise.all(promises);
+    const allMovies = results.flat();
+
+    // Ordenamos por popularidad y eliminamos duplicados
+    const combinedMap = new Map();
+    allMovies.forEach((movie) => {
+      if (movie && movie.id) combinedMap.set(movie.id, movie);
+    });
+
+    const sorted = Array.from(combinedMap.values()).sort(
+      (a, b) => (b.popularity || 0) - (a.popularity || 0),
+    );
+
+    return sorted.slice(0, 30); // Devolvemos las 30 obras maestras más destacadas
+  } catch (err) {
+    console.error("Error al obtener películas de directores consagrados:", err);
     return [];
   }
 };

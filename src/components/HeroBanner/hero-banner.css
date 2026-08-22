@@ -152,6 +152,25 @@
   transition: color 0.2s ease;
   cursor: pointer;
 }
+.hero-banner__catalog-btn:hover {
+  color: #ffffff;
+}
+.hero-banner__fav-btn {
+  background: transparent;
+  border: none;
+  color: #d1d1d1;
+  text-decoration: none;
+  font-family: "Cinzel", "Bebas Neue", serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+.hero-banner__fav-btn:hover {
+  color: #ffffff;
+}
 .catalog-modal-overlay {
   position: fixed;
   inset: 0;

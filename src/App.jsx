@@ -16,6 +16,7 @@ function App() {
   const [userEmail, setUserEmail] = useState("");
   const [isCheckingToken, setIsCheckingToken] = useState(true);
   const [movies, setMovies] = useState([]);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -95,13 +96,18 @@ function App() {
           <ProtectedRoute loggedIn={loggedIn}>
             <div className="page">
               <HeroBanner
+                onSelectFavorites={() => setShowFavoritesOnly(true)}
                 movies={movies}
                 onLogout={() => {
                   localStorage.removeItem("jwt");
                   setLoggedIn(false);
                 }}
               />
-              <Main movies={movies} />
+              <Main
+                movies={movies}
+                showFavoritesOnly={showFavoritesOnly}
+                setShowFavoritesOnly={setShowFavoritesOnly}
+              />
               <Footer />
             </div>
           </ProtectedRoute>

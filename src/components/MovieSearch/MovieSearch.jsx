@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./movie-search.css";
-import { CATEGORIES } from "../Catalog/Catalog";
-
+import { CATEGORIES } from "../../utils/constants";
 function MovieSearch({ onSearch, onSelectGenre }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
@@ -42,7 +41,6 @@ function MovieSearch({ onSearch, onSelectGenre }) {
           )}
         </div>
         <div className="movie-search__categories">
-          <span className="movie-search__label">Filtros rápidos:</span>
           {CATEGORIES.map((category) => (
             <button
               key={category.id}
