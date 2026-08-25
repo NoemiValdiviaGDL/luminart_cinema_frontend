@@ -51,7 +51,7 @@
 }
 
 .hero-banner__tag {
-  font-family: "Courier New", Courier, monospace;
+  font-family: "Cinzel", "Bebas Neue", serif;
   color: #e50914;
   text-transform: uppercase;
   font-weight: bold;
@@ -222,8 +222,6 @@
     top: 100%;
     right: 0;
     width: 200px;
-    background-color: rgba(18, 18, 18, 0.95);
-    backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     padding: 1rem;

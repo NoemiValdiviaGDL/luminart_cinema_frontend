@@ -29,6 +29,7 @@
 }
 
 .movie-search__input {
+  font-family: "Cinzel", "Bebas Neue", serif;
   width: 100%;
   padding: 0.85rem 2.5rem 0.85rem 2.75rem;
   background-color: #1e1e1e;
@@ -76,6 +77,7 @@
 }
 
 .movie-search__tag {
+  font-family: "Cinzel", "Bebas Neue", serif;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cccccc;

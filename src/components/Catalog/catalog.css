@@ -43,7 +43,7 @@
 }
 
 .catalog__title {
-  font-family: "Cinzel", "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-size: 2rem;
   color: #ffffff;
   margin-bottom: 1rem;
@@ -90,6 +90,7 @@
 }
 
 .catalog-modal-close-btn {
+  font-family: "Cinzel", "Bebas Neue", serif;
   position: absolute;
   top: 1rem;
   right: 1.5rem;
