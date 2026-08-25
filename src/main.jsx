@@ -6,7 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/luminart_cinema_frontend/">
       <App />
     </BrowserRouter>
   </StrictMode>,
