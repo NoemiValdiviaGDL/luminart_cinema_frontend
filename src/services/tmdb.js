@@ -1,5 +1,10 @@
 import axios from "axios";
-import { MASTER_DIRECTORS } from "../utils/constants";
+import {
+  MASTER_DIRECTORS,
+  EUROPEAN_DIRECTORS,
+  ASIAN_DIRECTORS,
+  WOMEN_DIRECTORS,
+} from "../utils/constants";
 
 const API_URL = "https://api.themoviedb.org/3";
 const TOKEN = import.meta.env.VITE_TMDB_TOKEN;
@@ -47,36 +52,22 @@ export const searchMovies = async (query) => {
     return [];
   }
 };
+
 export const getMasterDirectorsMovies = async () => {
-  try {
-    // Consultamos la filmografía como director de cada autor en paralelo
-    const promises = MASTER_DIRECTORS.map(async (director) => {
-      const res = await tmdbApi.get(`/person/${director.id}/movie_credits`);
-      const crew = res.data.crew || [];
+  const movies = await fetchMoviesFromDirectorList(MASTER_DIRECTORS);
+  return movies.slice(0, 30);
+};
 
-      return crew
-        .filter((item) => item.job === "Director")
-        .map((movie) => ({ ...movie, director: director.name }));
-    });
+export const getEuropeanMastersMovies = async () => {
+  return await fetchMoviesFromDirectorList(EUROPEAN_DIRECTORS);
+};
 
-    const results = await Promise.all(promises);
-    const allMovies = results.flat();
+export const getAsianMastersMovies = async () => {
+  return await fetchMoviesFromDirectorList(ASIAN_DIRECTORS);
+};
 
-    // Ordenamos por popularidad y eliminamos duplicados
-    const combinedMap = new Map();
-    allMovies.forEach((movie) => {
-      if (movie && movie.id) combinedMap.set(movie.id, movie);
-    });
-
-    const sorted = Array.from(combinedMap.values()).sort(
-      (a, b) => (b.popularity || 0) - (a.popularity || 0),
-    );
-
-    return sorted.slice(0, 30); // Devolvemos las 30 obras maestras más destacadas
-  } catch (err) {
-    console.error("Error al obtener películas de directores consagrados:", err);
-    return [];
-  }
+export const getWomenDirectorsMovies = async () => {
+  return await fetchMoviesFromDirectorList(WOMEN_DIRECTORS);
 };
 
 export const getMoviesByGenre = async (genreId) => {
@@ -96,11 +87,11 @@ export const getMoviesByGenre = async (genreId) => {
     return [];
   }
 };
+
 export const getMoviesByDirector = async (directorName) => {
   if (!directorName || !directorName.trim()) return [];
 
   try {
-    // 1. Buscar a la persona en TMDB
     const personRes = await tmdbApi.get("/search/person", {
       params: { query: directorName, include_adult: false },
     });
@@ -108,34 +99,30 @@ export const getMoviesByDirector = async (directorName) => {
     const results = personRes.data.results || [];
     if (results.length === 0) return [];
 
-    // Priorizamos a la persona cuyo departamento conocido sea Directing
     const person =
       results.find((p) => p.known_for_department === "Directing") || results[0];
 
     if (!person) return [];
 
-    // 2. Obtener los créditos de esa persona
     const creditsRes = await tmdbApi.get(`/person/${person.id}/movie_credits`);
     const crew = creditsRes.data.crew || [];
 
-    // 3. Filtrar únicamente trabajos de Director
     const directedMovies = crew.filter((item) => item.job === "Director");
 
-    // 4. Mapear e inyectar el nombre del director
     const formattedMovies = directedMovies.map((movie) => ({
       ...movie,
       director: person.name,
     }));
 
-    // Ordenar por popularidad
     formattedMovies.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
 
     return formattedMovies;
   } catch (err) {
     console.error("Error al buscar películas por director:", err);
-    return []; // Retornar array vacío para evitar bloquear la UI
+    return [];
   }
 };
+
 export const getDirectorByMovieId = async (movieId) => {
   try {
     const res = await tmdbApi.get(`/movie/${movieId}/credits`);
@@ -151,6 +138,7 @@ export const getDirectorByMovieId = async (movieId) => {
     return null;
   }
 };
+
 export const getCuratedCinephileMovies = async () => {
   try {
     const res = await tmdbApi.get("/discover/movie", {
@@ -195,6 +183,40 @@ export const getMoviesByCompany = async (companyId) => {
     return res.data.results || [];
   } catch (err) {
     console.error("Error al obtener películas de la productora:", err);
+    return [];
+  }
+};
+const fetchMoviesFromDirectorList = async (directorsList = []) => {
+  try {
+    const promises = directorsList.map(async (director) => {
+      const res = await tmdbApi.get(`/person/${director.id}/movie_credits`);
+      const crew = res.data.crew || [];
+      const directedOnly = crew.filter(
+        (item) => item.job === "Director" && item.department === "Directing",
+      );
+
+      return directedOnly.map((movie) => ({
+        ...movie,
+        director: director.name,
+      }));
+    });
+
+    const results = await Promise.all(promises);
+
+    const allMovies = results.flat();
+
+    const combinedMap = new Map();
+    allMovies.forEach((movie) => {
+      if (movie && movie.id && !combinedMap.has(movie.id)) {
+        combinedMap.set(movie.id, movie);
+      }
+    });
+
+    return Array.from(combinedMap.values()).sort(
+      (a, b) => (b.popularity || 0) - (a.popularity || 0),
+    );
+  } catch (err) {
+    console.error("Error al obtener películas de la lista de directores:", err);
     return [];
   }
 };

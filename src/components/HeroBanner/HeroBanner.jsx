@@ -7,11 +7,12 @@ import MovieModal from "../MovieModal/MovieModal.jsx";
 import { FEATURED_CULT_MOVIES } from "../../utils/constants.js";
 import "./hero-banner.css";
 
-function HeroBanner({ onSelecdFavorites, onLogout, movies = [] }) {
+function HeroBanner({ onSelectFavorites, onLogout, movies = [] }) {
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (FEATURED_CULT_MOVIES.length <= 1) return;
@@ -39,11 +40,30 @@ function HeroBanner({ onSelecdFavorites, onLogout, movies = [] }) {
     navigate("/signin", { replace: true });
   };
 
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen((prev) => !prev);
+  };
+
+  const closeMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
   return (
     <section className="hero-banner">
       <header className="hero-banner__header">
         <h1 className="hero-banner__brand-title">LUMINART CINEMA</h1>
-        <nav className="hero-banner__nav">
+        <button
+          type="button"
+          className="hero-banner__burger-btn"
+          onClick={toggleMobileMenu}
+          aria-label="Toggle navigation"
+        >
+          {isMobileMenuOpen ? "✕" : "☰"}
+        </button>
+        <nav
+          className={`hero-banner__nav ${
+            isMobileMenuOpen ? "hero-banner__nav--open" : ""
+          }`}
+        >
           <button
             type="button"
             className="hero-banner__nav-link hero-banner__catalog-btn"
@@ -54,9 +74,12 @@ function HeroBanner({ onSelecdFavorites, onLogout, movies = [] }) {
           <button
             type="button"
             className="hero-banner__fav-btn"
-            onClick={onSelecdFavorites}
+            onClick={() => {
+              if (onSelectFavorites) onSelectFavorites();
+              closeMenu();
+            }}
           >
-            ★ FAVORITAS
+            FAVORITAS
           </button>
           <button
             type="button"

@@ -3,7 +3,6 @@ import MovieCard from "../MovieCard/MovieCard.jsx";
 import MovieSearch from "../MovieSearch/MovieSearch.jsx";
 import MovieModal from "../MovieModal/MovieModal.jsx";
 import { CATEGORIES } from "../../utils/constants.js";
-import { getFavorites } from "../../utils/favorites.js";
 import {
   searchMovies,
   getMoviesByGenre,
@@ -11,10 +10,13 @@ import {
   getMoviesByKeyword,
   getMoviesByCompany,
   getMasterDirectorsMovies,
+  getEuropeanMastersMovies,
+  getAsianMastersMovies,
+  getWomenDirectorsMovies,
 } from "../../services/tmdb.js";
 import "./catalog.css";
 
-function Catalog({ movies = [], showFavoritesOnly, setShowFavoritesOnly }) {
+function Catalog({ movies = [] }) {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("all");
@@ -22,32 +24,11 @@ function Catalog({ movies = [], showFavoritesOnly, setShowFavoritesOnly }) {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    if (showFavoritesOnly) {
-      const favs = getFavorites();
-      setCatalogMovies(favs);
-      setIsLoading(false);
-      return;
-    }
-
-    // Aquí continúa tu lógica normal de búsqueda y filtros...
-  }, [showFavoritesOnly, searchTerm, selectedGenre, movies]);
-
-  useEffect(() => {
     let isMounted = true;
 
     const fetchCatalogData = async () => {
       setIsLoading(true);
 
-      // 1. Si está activo el modo favoritos, lee de localStorage
-      if (showFavoritesOnly) {
-        if (isMounted) {
-          setCatalogMovies(getFavorites());
-          setIsLoading(false);
-        }
-        return;
-      }
-
-      // 2. Búsqueda por texto (Título o Director)
       if (searchTerm.trim() !== "") {
         const [titleResults, directorResults] = await Promise.all([
           searchMovies(searchTerm).catch(() => []),
@@ -61,27 +42,38 @@ function Catalog({ movies = [], showFavoritesOnly, setShowFavoritesOnly }) {
         titleResults.forEach((m) => m?.id && combinedMap.set(m.id, m));
 
         setCatalogMovies(Array.from(combinedMap.values()));
-      }
-      // 3. Filtro por Categorías
-      else if (selectedGenre !== "all") {
+      } else if (selectedGenre !== "all") {
         const activeCat = CATEGORIES.find((cat) => cat.id === selectedGenre);
 
         let results = [];
-        if (activeCat?.type === "keyword") {
-          results = await getMoviesByKeyword(activeCat.keywordId);
-        } else if (activeCat?.type === "company") {
-          results = await getMoviesByCompany(activeCat.companyId);
-        } else if (activeCat?.type === "masters") {
-          results = await getMasterDirectorsMovies();
-        } else {
-          results = await getMoviesByGenre(selectedGenre);
+
+        if (activeCat) {
+          switch (activeCat.type) {
+            case "keyword":
+              results = await getMoviesByKeyword(activeCat.keywordId);
+              break;
+            case "company":
+              results = await getMoviesByCompany(activeCat.companyId);
+              break;
+            case "masters":
+              results = await getMasterDirectorsMovies();
+              break;
+            case "european_masters":
+              results = await getEuropeanMastersMovies();
+              break;
+            case "asian_masters":
+              results = await getAsianMastersMovies();
+              break;
+            case "women_directors":
+              results = await getWomenDirectorsMovies();
+              break;
+            default:
+              results = await getMoviesByGenre(selectedGenre);
+              break;
+          }
         }
 
         if (isMounted) setCatalogMovies(results);
-      }
-      // 4. Estado base
-      else {
-        if (isMounted) setCatalogMovies(movies);
       }
 
       if (isMounted) setIsLoading(false);
@@ -93,7 +85,7 @@ function Catalog({ movies = [], showFavoritesOnly, setShowFavoritesOnly }) {
       isMounted = false;
       clearTimeout(timer);
     };
-  }, [showFavoritesOnly, searchTerm, selectedGenre, movies]);
+  }, [searchTerm, selectedGenre, movies]);
 
   return (
     <section className="catalog" id="catalogo">

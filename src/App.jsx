@@ -8,6 +8,7 @@ import Main from "./components/Main/Main.jsx";
 import Preloader from "./components/Preloader/Preloader.jsx";
 import HeroBanner from "./components/HeroBanner/HeroBanner.jsx";
 import Login from "./components/Login/Login.jsx";
+import FavoritesModal from "./components/FavoritesModal/FavotitesModal.jsx";
 import Register from "./components/Register/Register.jsx";
 
 function App() {
@@ -16,7 +17,7 @@ function App() {
   const [userEmail, setUserEmail] = useState("");
   const [isCheckingToken, setIsCheckingToken] = useState(true);
   const [movies, setMovies] = useState([]);
-  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [isFavModalOpen, setIsFavModalOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -96,19 +97,18 @@ function App() {
           <ProtectedRoute loggedIn={loggedIn}>
             <div className="page">
               <HeroBanner
-                onSelectFavorites={() => setShowFavoritesOnly(true)}
+                onSelectFavorites={() => setIsFavModalOpen(true)}
                 movies={movies}
                 onLogout={() => {
                   localStorage.removeItem("jwt");
                   setLoggedIn(false);
                 }}
               />
-              <Main
-                movies={movies}
-                showFavoritesOnly={showFavoritesOnly}
-                setShowFavoritesOnly={setShowFavoritesOnly}
-              />
+              <Main movies={movies} />
               <Footer />
+              {isFavModalOpen && (
+                <FavoritesModal onClose={() => setIsFavModalOpen(false)} />
+              )}
             </div>
           </ProtectedRoute>
         }

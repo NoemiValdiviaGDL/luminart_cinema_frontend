@@ -38,9 +38,6 @@
   border-radius: 50%;
   font-size: 1.1rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   transition: all 0.2s ease;
 }
 
@@ -151,6 +148,10 @@
   border-radius: 20px;
   font-size: 0.8rem;
   color: #cccccc;
+}
+.movie-modal__fav-btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 @keyframes fadeIn {

@@ -40,6 +40,38 @@ export const CULT_DIRECTORS = [
   { id: 608, name: "Hayao Miyazaki" },
   { id: 3127, name: "Takeshi Kitano" },
 ];
+export const EUROPEAN_DIRECTORS = [
+  { id: 12499, name: "Lars von Trier" },
+  { id: 21501, name: "Yorgos Lanthimos" },
+  { id: 423, name: "Pedro Almodóvar" },
+  { id: 494, name: "Ingmar Bergman" },
+  { id: 3316, name: "Jean-Luc Godard" },
+  { id: 2532, name: "François Truffaut" },
+  { id: 12151, name: "Michael Haneke" },
+  { id: 2458, name: "Krzysztof Kieślowski" },
+  { id: 62771, name: "Béla Tarr" },
+];
+
+export const ASIAN_DIRECTORS = [
+  { id: 5026, name: "Akira Kurosawa" },
+  { id: 12453, name: "Wong Kar-wai" },
+  { id: 10255, name: "Park Chan-wook" },
+  { id: 21684, name: "Bong Joon Ho" },
+  { id: 31505, name: "Satoshi Kon" },
+  { id: 608, name: "Hayao Miyazaki" },
+  { id: 3127, name: "Takeshi Kitano" },
+];
+
+export const WOMEN_DIRECTORS = [
+  { id: 1530907, name: "Julia Ducournau" },
+  { id: 1827402, name: "Coralie Fargeat" },
+  { id: 10764, name: "Claire Denis" },
+  { id: 54930, name: "Célence Sciamma" },
+  { id: 2168, name: "Sofia Coppola" },
+  { id: 137427, name: "Greta Gerwig" },
+  { id: 85094, name: "Lynne Ramsay" },
+  { id: 68886, name: "Agnès Varda" },
+];
 export const MASTER_DIRECTORS = [
   { id: 240, name: "Stanley Kubrick" },
   { id: 5602, name: "David Lynch" },
@@ -52,13 +84,11 @@ export const MASTER_DIRECTORS = [
   { id: 7229, name: "Yorgos Lanthimos" },
   { id: 21684, name: "Lars von Trier" },
 ];
-// IDs de compañías productoras independientes de prestigio
 export const INDIE_COMPANIES = [
   { id: 41077, name: "A24" },
   { id: 91918, name: "NEON" },
 ];
 
-// IDs de géneros clave para la navegación de la app
 export const CULT_GENRES = [
   { id: 18, name: "Drama" },
   { id: 53, name: "Thriller" },
@@ -91,8 +121,18 @@ export const CATEGORIES = [
     keywordId: "9840",
   },
   { id: "a24", label: "A24 Studio", type: "company", companyId: "41077" },
-  { id: "neon", label: "NEON", type: "company", companyId: "7405" }, // 👈 Distribuidora NEON
-  { id: "master-directors", label: "Directores Consagrados", type: "masters" }, // 👈 Colección de Maestros
+  { id: "neon", label: "NEON", type: "company", companyId: "7405" },
+  { id: "master-directors", label: "Directores Consagrados", type: "masters" },
+  {
+    id: "asian-masters",
+    label: "Maestros y Culto Asiático",
+    type: "asian_masters",
+  },
+  {
+    id: "women-directors",
+    label: "Directoras de Culto",
+    type: "women_directors",
+  },
 ];
 
 import fightClubImg from "../images/fight-club.jpg";

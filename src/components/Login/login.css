@@ -11,13 +11,12 @@
   box-sizing: border-box;
 }
 
-/* ─── HEADER ─── */
 .login__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 55rem; /* 880px en rem */
+  max-width: 55rem;
   height: 4.625rem;
   margin-top: 3.5rem;
   margin-bottom: 3.75rem;
@@ -26,23 +25,24 @@
 }
 
 .login__header-title {
+  font-family: "Cinzel", "Bebas Neue", serif;
   color: #ffffff;
   text-align: center;
   font-family: "Inter", sans-serif;
   font-weight: 600;
-  font-size: 2.5rem; /* Corregido error de sintaxis '45pxpx' */
+  font-size: 2.5rem;
 }
 
 .login__header-logo {
-  max-width: 10.8125rem; /* 173px */
+  max-width: 10.8125rem;
   width: 100%;
   max-height: 2.0625rem;
 }
 
 .login__signup-link {
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 400;
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.125rem;
   line-height: 1.375rem;
   color: #ffffff;
   text-decoration: none;
@@ -57,20 +57,19 @@
   opacity: 0.7;
 }
 
-/* ─── FORMULARIO ─── */
 .login__form {
   display: flex;
   align-items: center;
   flex-direction: column;
   width: 100%;
-  max-width: 22.375rem; /* 358px responsivos */
+  max-width: 22.375rem;
 }
 
 .login__form-title {
   width: 100%;
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 900;
-  font-size: 1.5rem; /* 24px */
+  font-size: 1.5rem;
   text-align: center;
   margin-top: 0;
   margin-bottom: 3.125rem;
@@ -84,7 +83,7 @@
 .login__input {
   margin-bottom: 1.875rem;
   width: 100%;
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.875rem;
   height: 1.6875rem;
   border: none;
   border-bottom: 1px solid #c4c4c4;
@@ -109,13 +108,13 @@
 }
 
 .login__button {
-  font-family: "Inter", sans-serif; /* Typo corregido 'Intwr' */
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 400;
   font-size: 1rem;
   text-align: center;
   width: 100%;
-  height: 3.125rem; /* 50px */
-  margin-top: 2.5rem; /* Reemplazado el margin-top de 190px por uno flexible */
+  height: 3.125rem;
+  margin-top: 2.5rem;
   margin-bottom: 1.5rem;
   cursor: pointer;
   background-color: #ffffff;
@@ -129,21 +128,20 @@
   opacity: 0.85;
 }
 
-/* ─── FOOTER LINK ─── */
 .signin__link-container {
   margin-top: 1rem;
   text-align: center;
 }
 
 .signin__text {
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 400;
   font-size: 0.875rem;
   color: #ffffff;
 }
 
 .signin__link {
-  font-weight: 500; /* Corregido '500px' */
+  font-weight: 500;
   color: #ffffff;
   text-decoration: none;
   cursor: pointer;
@@ -154,8 +152,6 @@
   text-decoration: underline;
   opacity: 0.7;
 }
-
-/* ─── MEDIA QUERIES (RESPONSIVO PARA CELULARES Y TABLETS) ─── */
 
 @media screen and (max-width: 768px) {
   .login__header {
@@ -178,19 +174,19 @@
   }
 
   .login__header-logo {
-    max-width: 8rem; /* Logo más compacto en celulares */
+    max-width: 8rem;
   }
 
   .login__signup-link {
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
   }
 
   .login__form-title {
-    font-size: 1.25rem; /* 20px */
+    font-size: 1.25rem;
     margin-bottom: 2rem;
   }
 
   .login__button {
-    margin-top: 1.5rem; /* Menor separación en pantallas pequeñas */
+    margin-top: 1.5rem;
   }
 }

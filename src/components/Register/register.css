@@ -27,7 +27,7 @@
 .register__header-title {
   color: #ffffff;
   text-align: center;
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 600;
   font-size: 2.5rem;
 }
@@ -39,7 +39,7 @@
 }
 
 .register__sigin-link {
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 400;
   font-size: 1.125rem;
   line-height: 1.375rem;
@@ -66,7 +66,7 @@
 
 .register__form-title {
   width: 100%;
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 900;
   font-size: 1.5rem;
   text-align: center;
@@ -107,7 +107,7 @@
 }
 
 .register__button {
-  font-family: "Inter", sans-serif;
+  font-family: "Cinzel", "Bebas Neue", serif;
   font-weight: 400;
   font-size: 1rem;
   text-align: center;

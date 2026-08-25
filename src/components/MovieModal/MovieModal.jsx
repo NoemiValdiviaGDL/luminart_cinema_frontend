@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from "react";
 import "./Movie-modal.css";
-import { getDirectorByMovieId, getMoviesByDirector } from "../../services/tmdb";
+import { getDirectorByMovieId } from "../../services/tmdb";
 import { isFavorite, toggleFavorite } from "../../utils/favorites";
 
 function MovieModal({ movie, onClose }) {
   const [saved, setSaved] = useState(() => isFavorite(movie?.id));
   const [director, setDirector] = useState(movie?.director || null);
+
   const handleFavClick = () => {
-    toggleFavorite(movie);
+    const movieToSave = { ...movie, director: director || movie?.director };
+    toggleFavorite(movieToSave);
     setSaved(!saved);
   };
+  useEffect(() => {
+    if (movie?.id) {
+      setSaved(isFavorite(movie.id));
+    }
+  }, [movie]);
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -93,7 +100,11 @@ function MovieModal({ movie, onClose }) {
                   {genre.name}
                 </span>
               ))}
-              <button className="movie-modal__fav-btn" onClick={handleFavClick}>
+              <button
+                type="button"
+                className="movie-modal__fav-btn"
+                onClick={handleFavClick}
+              >
                 {saved ? "★ Quitar de Favoritos" : "☆ Guardar en Favoritos"}
               </button>
             </div>
